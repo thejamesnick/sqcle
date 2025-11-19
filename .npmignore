@@ -1,0 +1,35 @@
+# Development files
+src/__tests__/
+*.test.ts
+*.test.tsx
+vitest.config.ts
+
+# Demo files
+demo/
+
+# Documentation (keep README.md)
+ADAPTERS.md
+TESTING.md
+
+# Build tools
+rollup.config.js
+tsconfig.json
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# iOS/Android (not needed for npm package)
+ios/
+android/

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sqcle - Beautiful Squircle Shapes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 60px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      color: white;
+      margin-bottom: 80px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 24px;
+      opacity: 0.9;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .demo-card {
+      background: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .demo-card h2 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .shape-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      margin-bottom: 20px;
+    }
+
+    .shape {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .shape-square {
+      width: 200px;
+      height: 200px;
+    }
+
+    .shape-button {
+      width: 220px;
+      height: 60px;
+    }
+
+    .shape-card {
+      width: 250px;
+      height: 150px;
+    }
+
+    .shape-avatar {
+      width: 100px;
+      height: 100px;
+    }
+
+    .controls {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .control-group {
+      margin-bottom: 15px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .value-display {
+      color: #667eea;
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>🔷 Sqcle</h1>
+      <p>Beautiful squircle shapes for the web</p>
+    </div>
+
+    <div class="demo-grid">
+      <!-- Square -->
+      <div class="demo-card">
+        <h2>Square</h2>
+        <div class="shape-container">
+          <div class="shape shape-square" id="square">Square</div>
+        </div>
+        <div class="controls">
+          <div class="control-group">
+            <label>
+              Corner Radius: <span class="value-display" id="square-radius-val">40</span>px
+            </label>
+            <input type="range" id="square-radius" min="10" max="100" value="40" step="5">
+          </div>
+          <div class="control-group">
+            <label>
+              Smoothing: <span class="value-display" id="square-smooth-val">0.6</span>
+            </label>
+            <input type="range" id="square-smooth" min="0" max="1" value="0.6" step="0.1">
+          </div>
+        </div>
+      </div>
+
+      <!-- Button -->
+      <div class="demo-card">
+        <h2>Button</h2>
+        <div class="shape-container">
+          <div class="shape shape-button" id="button">Click Me</div>
+        </div>
+        <div class="controls">
+          <div class="control-group">
+            <label>
+              Corner Radius: <span class="value-display" id="button-radius-val">16</span>px
+            </label>
+            <input type="range" id="button-radius" min="8" max="30" value="16" step="2">
+          </div>
+          <div class="control-group">
+            <label>
+              Smoothing: <span class="value-display" id="button-smooth-val">0.7</span>
+            </label>
+            <input type="range" id="button-smooth" min="0" max="1" value="0.7" step="0.1">
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="demo-card">
+        <h2>Card</h2>
+        <div class="shape-container">
+          <div class="shape shape-card" id="card">Card</div>
+        </div>
+        <div class="controls">
+          <div class="control-group">
+            <label>
+              Corner Radius: <span class="value-display" id="card-radius-val">24</span>px
+            </label>
+            <input type="range" id="card-radius" min="12" max="50" value="24" step="2">
+          </div>
+          <div class="control-group">
+            <label>
+              Smoothing: <span class="value-display" id="card-smooth-val">0.8</span>
+            </label>
+            <input type="range" id="card-smooth" min="0" max="1" value="0.8" step="0.1">
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar -->
+      <div class="demo-card">
+        <h2>Avatar</h2>
+        <div class="shape-container">
+          <div class="shape shape-avatar" id="avatar">JD</div>
+        </div>
+        <div class="controls">
+          <div class="control-group">
+            <label>
+              Corner Radius: <span class="value-display" id="avatar-radius-val">30</span>px
+            </label>
+            <input type="range" id="avatar-radius" min="10" max="50" value="30" step="5">
+          </div>
+          <div class="control-group">
+            <label>
+              Smoothing: <span class="value-display" id="avatar-smooth-val">0.7</span>
+            </label>
+            <input type="range" id="avatar-smooth" min="0" max="1" value="0.7" step="0.1">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Built with ❤️ using Sqcle</p>
+      <p><a href="https://github.com/yourusername/sqcle">View on GitHub</a></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { getSquirclePath } from '../dist/index.esm.js';
+
+    const shapes = ['square', 'button', 'card', 'avatar'];
+
+    shapes.forEach(shape => {
+      const element = document.getElementById(shape);
+      const radiusSlider = document.getElementById(`${shape}-radius`);
+      const smoothSlider = document.getElementById(`${shape}-smooth`);
+      const radiusVal = document.getElementById(`${shape}-radius-val`);
+      const smoothVal = document.getElementById(`${shape}-smooth-val`);
+
+      function update() {
+        const radius = parseInt(radiusSlider.value);
+        const smooth = parseFloat(smoothSlider.value);
+        
+        radiusVal.textContent = radius;
+        smoothVal.textContent = smooth.toFixed(1);
+
+        const width = element.offsetWidth;
+        const height = element.offsetHeight;
+        const path = getSquirclePath(width, height, radius, smooth);
+        
+        element.style.clipPath = `path('${path}')`;
+      }
+
+      radiusSlider.addEventListener('input', update);
+      smoothSlider.addEventListener('input', update);
+      
+      update();
+    });
+
+    // Reapply on resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        shapes.forEach(shape => {
+          const element = document.getElementById(shape);
+          const radius = parseInt(document.getElementById(`${shape}-radius`).value);
+          const smooth = parseFloat(document.getElementById(`${shape}-smooth`).value);
+          const width = element.offsetWidth;
+          const height = element.offsetHeight;
+          const path = getSquirclePath(width, height, radius, smooth);
+          element.style.clipPath = `path('${path}')`;
+        });
+      }, 100);
+    });
+  </script>
+</body>
+</html>
